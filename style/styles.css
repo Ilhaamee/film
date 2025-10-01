@@ -1,0 +1,120 @@
+:root {
+    /* Colores para modo oscuro */
+    --bg-color: #000;
+    --text-color: #fff;
+    --title-color: #fff;
+    --border-hover: bisque;
+
+    /* Colores para modo claro */
+    --bg-color-light: #fff;
+    --text-color-light: #000;
+    --title-color-light: #000;
+    --border-hover-light: #444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 20px;
+}
+
+
+body.claro {
+    background-color: var(--bg-color-light);
+    color: var(--text-color-light);
+}
+
+#theme {
+    margin-left: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#theme img {
+    width: 30px;
+    height: 30px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 3rem;
+    color: var(--title-color);
+}
+
+body.claro .header h1 {
+    color: var(--title-color-light);
+}
+
+.fila {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.pelicula {
+    flex: 1 1 200px;
+    max-width: 220px;
+    text-align: center;
+}
+
+.pelicula img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.pelicula img:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+    border: 2px solid var(--border-hover);
+}
+
+body.claro .pelicula img:hover {
+    border: 2px solid var(--border-hover-light);
+}
+
+.pelicula p {
+    margin-top: 8px;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+body.claro .pelicula p {
+    color: var(--text-color-light);
+}
+
+#video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#video video {
+    max-width: 80%;
+    max-height: 80%;
+    outline: none;
+}
